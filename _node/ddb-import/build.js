@@ -12,6 +12,7 @@ import {readJsonSync, writeJsonSync} from "5etools-utils/lib/UtilFs.js";
 import {inferBookSources, loadCreatureAliases, loadDdbScenes, loadVetoolsBestiary, loadVetoolsMaps, normName} from "./loaders.js";
 import {getCandidates, matchEntry} from "./match.js";
 import {convertLights, convertTokens, convertWalls, getPlayerTransform, getPlutFrame, retargetLights, retargetTokens, retargetWalls} from "./convert.js";
+import {patchSharedSchema} from "./schema.js";
 
 export const FLAG_SCOPE = "ddb-plutonium-scenes";
 
@@ -221,13 +222,11 @@ const run = () => {
 	console.log(stats);
 };
 
-/** Map entries now carry scene `flags` (creature placements), which Plutonium copies onto the scene. */
+/** Extend upstream's schema for what only the generated data carries; see `schema.js`. */
 const patchSchema = () => {
 	const fpath = path.join("test", "schema", "shared.json");
 	const schema = readJsonSync(fpath);
-	if (schema.$defs.map.properties.flags) return;
-	schema.$defs.map.properties.flags = {type: "object"};
-	writeJsonSync(fpath, schema, {isClean: true});
+	if (patchSharedSchema(schema)) writeJsonSync(fpath, schema, {isClean: true});
 };
 
 run();

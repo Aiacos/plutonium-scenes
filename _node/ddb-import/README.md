@@ -42,5 +42,6 @@ Each token gets the 5etools creature for both rules editions (`creatures: {"2024
 | `match.js` | Candidate selection and matching methods. |
 | `loaders.js` | 5etools maps, bestiary, creature aliases; DDB scenes. |
 | `convert.js` | Coordinate transforms, wall/light/token conversion, creature resolution. |
+| `schema.js` | Additions to upstream's schema for the generated data: map `flags`, light `negative` / `priority`. |
 | `geometry.js` | Wall registration (Hough + ICP) and transform scoring. |
 | `test/` | Unit tests. |

@@ -11,7 +11,8 @@ Open work for the DDB scene data generator (`_node/ddb-import/`, published to th
 ## 🧪 Quality
 - [x] Unit tests for creature resolution, wall clipping, player transforms and wall registration.
 - [x] CI lints and tests only `_node/ddb-import/`; upstream files stay untouched.
-- [x] Generated data validates: `build.js` adds `flags` to the schema before `npm run test:data`.
+- [x] Generated data validates: `build.js` adds `flags` and the light config keys `negative` / `priority` to the schema before `npm run test:data` (`schema.js`).
+- [ ] Check in Foundry that Plutonium imports a darkness source (`config.negative`) as one: *Dragon Delves* "Map 1: Mine Tunnels".
 
 ## ⚙️ CI
 - [x] Lint + unit tests on pull requests (`ddb-ci.yml`) and before every build (`ddb-sync.yml`).

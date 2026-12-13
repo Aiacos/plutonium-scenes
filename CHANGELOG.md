@@ -2,6 +2,14 @@
 
 Changes to this fork's DDB generator (`_node/ddb-import/`) and the data it publishes on the `generated` branch. Upstream data changes are in [TheGiddyLimit/plutonium-scenes](https://github.com/TheGiddyLimit/plutonium-scenes).
 
+## 2026-12-13
+
+### Fixed
+- **Darkness sources no longer fail the build.** DDB scenes may carry lights with `config.negative: true` (*Dragon Delves* "Map 1: Mine Tunnels", added to ddb-meta-data on 2026-12-12), a key upstream's schema does not list, so validation failed and `generated` was not published. The build now also allows `negative` (only `true`) and `priority` in a light's config; the light stays a darkness source. Whether Plutonium applies `negative` on import is not verified yet.
+
+### Changed
+- Schema additions moved from `build.js` to `schema.js`, with unit tests validating a converted darkness source against the patched schema.
+
 ## 2026-11-02 (4)
 
 ### Fixed
